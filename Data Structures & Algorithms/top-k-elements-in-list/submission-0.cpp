@@ -1,20 +1,24 @@
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
-     int n=nums.size();   
-     unordered_map<int,int>mp;
-     for(int i=0;i<n;i++){
+        //Time: O(n + m log m)
+        //Space: O(m),map+vector
+       int n=nums.size();
+       unordered_map<int,int>mp;
+       vector<int>ans;
+
+       for(int i=0;i<n;i++){
         mp[nums[i]]++;
-     }  
-     vector<pair<int,int>>v;
-     for(auto it:mp){
-        v.push_back({it.second,it.first});//it.second m freq h,it.first m ele m,hum map ko vector m isliye store kr rhe h kyunki hum freq k basis p sort krna h jo ki it.second m store h,agar aise hi sort kardenge to wo ele k basis(it.first) p sort ho jyega
-     }
-     sort(v.rbegin(),v.rend());//ab decreasing order m store kr dia,reverse m store krne k liye v.rbegin(),v.rend()
-     vector<int>ans;
-     for(int i=0;i<k;i++){
-      ans.push_back(v[i].second);
-     }
-     return ans;
+       }
+
+       vector<pair<int,int>>v;
+       for(auto it:mp){
+        v.push_back({it.second,it.first});//phele freq store kr rhe,baad m ele kyunki freq k basis p pritn krenge
+       }
+       sort(v.rbegin(),v.rend());
+       for(int i=0;i<k;i++){
+         ans.push_back(v[i].second);
+       }
+       return ans;
     }
 };
