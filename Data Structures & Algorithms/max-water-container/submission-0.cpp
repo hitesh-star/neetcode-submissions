@@ -1,21 +1,21 @@
 class Solution {
 public:
     int maxArea(vector<int>& heights) {
-       int n=heights.size();
-       int i=0,j=n-1;
-       int area=0;
+        //Time: O(n)
+        //Space: O(1)
+       int l=0,r=heights.size()-1;
+       int mxArea=0;
+       while(l<r){
+        int h=min(heights[l],heights[r]);//yeh imp h h,min of heights[l],heights[r] hoga
+        int w=r-l;
+        mxArea=max(mxArea,h*w);
 
-       while(i<=j){
-        int h=min(heights[i],heights[j]);
-        int w=j-i;
-
-        area=max(area,h*w);
-        if(heights[i]>heights[j]){//kyunki hum width kar rhe h,to height jyda wali rakhenge aur kam wali ko htaynge taki area max. mil sake
-            j--;
+        if(heights[l]>heights[r]){
+            r--;
         }else{
-            i++;
+            l++;
         }
        }
-       return area; 
+       return mxArea; 
     }
 };
